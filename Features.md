@@ -17,6 +17,7 @@
 3. Text to Speach and voices
 4. Fuel management
 5. Chart export (image)
+6. Radio replay latest conversation
 
 # System Features
 1. Multi screen
