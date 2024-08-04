@@ -1,4 +1,4 @@
-# User Features
+# Major Features
 1. Autopilot with HSI
 2. Camera display
 3. Forecast and Webcams
@@ -11,6 +11,13 @@
 10. Charts display and Data recorder
 11. Cloud upload
 
+# Side Features
+1. G-Meter Buzzer
+2. Cockpit configurable
+3. Text to Speach and voices
+4. Fuel management
+5. Chart export (image)
+
 # System Features
 1. Multi screen
 2. Audio integration with TTS
@@ -19,6 +26,7 @@
 5. Backup battery
 6. Removable for AG
 7. Internet sharing
+8. LCD backup display
 
 # Resources
 * Brochure RoastBeef May 2024
