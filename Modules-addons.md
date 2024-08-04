@@ -31,3 +31,13 @@
 | Camera | WiFi Camera |  |  |
 | Camera | RPI HAT | V4L Compatible |  |
 | Redundancy | Ethernet Cable | 2x Parallel systems |  |
+# Pictures
+## Knob
+### Features
+* Configurable
+* Instant access
+* Bring me home (with autopilot)
+* Anti turbolence filtering
+### Picture
+<img src="https://github.com/user-attachments/assets/dda286ad-194d-40cf-887b-c064b15e50ee" width="320" >
+
