@@ -1,3 +1,5 @@
+_First of all I (and you as a user) would like to say thank you to VirusP, B3nn0, Cyoung  and all involved people!_
+
 Here is reported the "upgrades" on top of https://github.com/b3nn0/stratux
 * Pull changes weekly to keep the master branch aligned with b3nn0
 * Stratux core is not changed: all changes on the core are submitted to b3nn0 to keep everything aligned
