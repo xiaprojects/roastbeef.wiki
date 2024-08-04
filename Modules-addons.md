@@ -1,3 +1,17 @@
+# Optional features
+| Feature | Basic Kit | Standard Kit | Dual Kit  | Notes | Buy Link |
+| --- | --- | --- | ---  | --- | --- |
+| Audio Out | No | Yes | Yes | | |
+| Knob | Yes | Yes | On Primary | | |
+| Radio Remote | No | Yes | On Primary | | |
+| Autopilot | No | Yes | Both | | |
+| Radio Receiver | No | Yes | On Primary | Separate module | |
+| Camera | Yes | Yes | Yes | Separate module | |
+| Forecast | Yes | Yes | Yes | Requires subscription plan | |
+| Internet | Yes | Yes | Yes | Requires subscription plan | |
+| EMS | Yes | Yes | Yes, with backup | Separate module | |
+
+# Supported Hardware
 | Feature | Hardware | Notes | Buy Link |
 | --- | --- | --- | --- |
 | Audio Out | RPI 3,4 Jack Stereo | Standard Speaker or you can connect to COMS Radio Audio |  |
