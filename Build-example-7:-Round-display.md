@@ -1,4 +1,4 @@
-This is a mind shifter: you will never seen an instrument like that, no more knob or '30 stuff. It really works very well.
+_This is a mind shifter: you will never seen an instrument like that, no more knob or '30 stuff. It works very well._
 
 # Touch screen Avionics
 ![SixPackWithSynthView](https://github.com/user-attachments/assets/0cfaac5a-93e7-49d9-bb3c-e48c081d49f6)
@@ -10,8 +10,49 @@ This is a mind shifter: you will never seen an instrument like that, no more kno
 
 This means that you can replicate the SixPack Cockpit round instruments with RB-01.
 
+## RB-01 Features
 
-## Features
+1. Synthetic View with touch, move, zoom and other traffics
+
+| Attitude Combined to Synth View | Look around: Side | Look from sky: obstacles view |
+| --- | --- | --- |
+| ![RoundSynthViewAttitude](https://github.com/user-attachments/assets/7ff037ef-715f-4f18-8783-4f70091838a9) |  ![RoundSynthViewSide](https://github.com/user-attachments/assets/43a0708f-165f-46c1-a371-75abb7af0b72) | ![RoundSynthViewHigh](https://github.com/user-attachments/assets/5e5927f0-3da7-4ca6-9dba-40702cb6ff39) |
+
+
+
+
+
+2. SixPack & Friends
+
+| Indicated Air Speed | Attitude | Altimeter |
+| --- | --- | --- |
+| ![RoundAirSpeed](https://github.com/user-attachments/assets/32adba4b-dd60-41b3-9935-28a5a2f7f261) | ![RoundAttitude](https://github.com/user-attachments/assets/162a70f5-5365-4e1e-90a1-d4ab441fd769) | ![RoundAltitude](https://github.com/user-attachments/assets/99aab06a-3447-4a3f-8bbb-d0e0e3a6628a) |
+
+
+| Turn Coordinator | Gyro with Magnetometer | Variometer |
+| --- | --- | --- |
+| ![RoundTurnCoordinator](https://github.com/user-attachments/assets/4d2a5de1-2ec5-4c05-b3a6-a57cbc2c7a5b) | ![RoundGyro](https://github.com/user-attachments/assets/b4dee708-3c4f-4dc9-ab93-16624208df1a) | ![RoundVariometer](https://github.com/user-attachments/assets/6aaa82b2-4520-47bb-843d-57a5f2d3cf2c) |
+
+| Nearby Airfields | HSI with Glide Slope | Map with Airspaces |
+| --- | --- | --- |
+| ![RoundAirfields](https://github.com/user-attachments/assets/4e83cf61-a47f-4b5b-b191-342af0afd0b7) | ![RoundHSI](https://github.com/user-attachments/assets/a9c6876a-fe4b-4d78-8092-2cb89c03092d) | ![RoundMapWithControlledSpaces](https://github.com/user-attachments/assets/82731cad-7553-46f1-9072-5654de2f933b) |
+
+
+| Remote Radio Controller | Clock & Timers | Radar ADSB+FLARM |
+| --- | --- | --- |
+| ![RoundRemoteRadio](https://github.com/user-attachments/assets/f67574f7-7750-4f6d-8061-107b8ee4ebf1) | ![RoundTimers](https://github.com/user-attachments/assets/aa3d1eda-7ad5-4c00-8431-5a4d1190f147) | ![RoundRadarADSBFLARM](https://github.com/user-attachments/assets/cfc9c9b0-e37c-4d33-9d8e-611adeffc156) |
+
+
+3. Aerobatics: Image gallery display
+
+
+![RoundAerobatics](https://github.com/user-attachments/assets/3d04afb0-15d1-4ae2-bbdb-a0ad5465c03d)
+
+
+
+
+
+## Display Features
 * It is magic: just works...
 * 2.8" Display
 * Very high visibility also during direct sun light
