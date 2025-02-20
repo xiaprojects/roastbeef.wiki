@@ -75,7 +75,21 @@ This means that you can replicate the SixPack Cockpit round instruments with RB-
 * Simil TSO: this means it is ready to pass a TSO certification.
 
 ### 3D Case printed layout
-![1](https://github.com/user-attachments/assets/e0bc229a-3ef0-484a-99ea-fdd5ee017caa)
+#### Case features:
+1. 3D printed with mixture of robust materials: shock up to +15G
+2. Very lightweight: 200gr
+3. EMC free: inside an aluminium foil protection
+4. No fan are required
+5. There is free space for future upgrade: backup batteries, CAN...
+6. Sun anti glare protection
+7. Fire retardant
+
+#### Model
+![RoastBeef-RB-01-Box-Enclosure](https://github.com/user-attachments/assets/2a831eb8-ab35-48d1-aff5-9cfee2d6964a)
+
+#### Final result
+![RoastBeef-RB-01-Box-Closed](https://github.com/user-attachments/assets/9d01a700-9982-4b4a-9869-56db072f3135)
+
 
 
 ## Real Samples
