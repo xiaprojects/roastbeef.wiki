@@ -1,5 +1,8 @@
 # RB-01 / RB-03 Tutorial
 
+## Use all SD card space
+Due to distribution all images are shrink, the best aproach is to enlarge the partition. To do that, you can search on internet and use raspi-config tool.
+
 ## Enable writing of Linux conf
 /boot/firmware is always read and write, so daily operations are safe, but in the following case you shall unlock the write to filesystem
 - Changing Linux files in /etc
