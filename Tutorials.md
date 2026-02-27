@@ -1,0 +1,241 @@
+# RB-01 / RB-03 Tutorial
+
+## Enable writing of Linux conf
+/boot/firmware is always read and write, so daily operations are safe, but in the following case you shall unlock the write to filesystem
+- Changing Linux files in /etc
+- Writing sqlite log in /var/log
+
+### Enable write
+```
+sudo raspi-config nonint do_overlayfs 1
+sudo raspi-config nonint disable_bootro
+sudo reboot
+```
+
+### Enable read only overlay fs
+```
+sudo raspi-config nonint do_overlayfs 0
+sudo raspi-config nonint disable_bootro
+sudo reboot
+```
+
+## Clean Chromium cache
+1. Diable overlay
+2. Clean cache
+```
+rm -Rf .config/chromium/
+rm -Rf .cache/chromium/
+```
+3. You can eventually set back the read only fs
+
+
+## Configuration files
+| Topic | Path | Format |
+| --- | --- | --- |
+| Cloud sync | /boot/firmware/rb/rb-cloud.json | json |
+| OIL Probes | /boot/firmware/rb/ems-adc.json | json |
+| CHT/EGT Probes | /boot/firmware/rb/ems-chtegt.json | json |
+|  | /boot/firmware/rb/ems-chtegt.json | json |
+
+## Change RB WiFi Password
+You can easily change the password of the RB using nmtui or command line:
+```
+sudo nmcli connection modify 'AccessPoint' wifi-sec.psk NEWPASSWORD
+```
+
+
+## Switch between RB-01, RB-03
+RB-01 has the display, the RB-03 is without.
+### Enable display
+```
+sudo systemctl enable wayfire.service
+```
+### Disable display
+```
+sudo systemctl disable wayfire.service
+```
+
+## Internet Connectivity
+| Connection | Install | Tutorial |
+|---|---|---|
+| USB Dongle | Supported out of the box | no modifications |
+| USB Thetering | Supported out of the box | no modifications, pay attentions to the power source, it may reduce RPI power and some services will not work properly |
+| Ethernet | Supported out of the box | no modifications |
+| WiFi Client | Supported out of the box | use nmtui command to setup your WiFi |
+| Bluetooth | Supported out of the box | See below |
+
+### Bluetooth Internet Client
+1. Set your smartphone as bluetooth hotspot
+```
+Settings
+Internet
+Share
+Enable Bluetooth
+```
+2. Pair sytem
+```
+bluetoothctl
+power on
+scan on
+pair AA:BB:CC:DD:EE:FF
+trust AA:BB:CC:DD:EE:FF
+```
+3. Setup PAN Connection
+```
+sudo nmcli connection add type bluetooth con-name "BTPAN" autoconnect yes bluetooth.type panu bluetooth.bdaddr "AA:BB:CC:DD:EE:FF"
+```
+4. Configure switchboard command for RB to bring up the connection
+```
+sudo nmcli connection up "BTPAN"
+```
+
+### Bluetooth Joystick
+Steps:
+1. Enable pairing on the joystick or remote
+2. Pair
+```
+bluetoothctl
+hci0 new_settings: powered connectable bondable ssp br/edr le secure-conn
+Agent registered
+[CHG] Controller 2C:CF:67:76:4B:D6 Pairable: yes
+[ESP32]> power on
+Changing power on succeeded
+[ESP32]> scan on
+SetDiscoveryFilter success
+Discovery started
+[CHG] Controller 2C:CF:67:76:4B:D6 Discovering: yes
+[NEW] Device 99:99:04:04:2F:74 Game-pad
+[ESP32]> pair 99:99:04:04:2F:74
+Attempting to pair with 99:99:04:04:2F:74
+[CHG] Device 99:99:04:04:2F:74 Connected: yes
+[CHG] Device 99:99:04:04:2F:74 Bonded: yes
+Pairing successful
+[CHG] Device 99:99:04:04:2F:74 Modalias: usb:v045Ep0040d0300
+[ESP32]> trust 99:99:04:04:2F:74
+[CHG] Device 99:99:04:04:2F:74 Trusted: yes
+Changing 99:99:04:04:2F:74 trust succeeded
+```
+3. Joystick automatically reconnect itself
+
+## Internet Pass-through
+### Enable to the clients:
+/etc/NetworkManager/dnsmasq-shared.d/dnsmasq.conf
+```
+server=8.8.8.8
+listen-address=192.168.10.1
+interface=ap0
+dhcp-range=ap0,192.168.10.2,192.168.10.200,24h
+#dhcp-option=3 <-- without this line
+```
+### Disable to the clients:
+/etc/NetworkManager/dnsmasq-shared.d/dnsmasq.conf
+```
+server=8.8.8.8
+listen-address=192.168.10.1
+interface=ap0
+dhcp-range=ap0,192.168.10.2,192.168.10.200,24h
+dhcp-option=3
+```
+
+
+## Cloud
+Cloud app is available here: https://app.rbavionics.com
+
+Steps to enable the cloud:
+1. Send an email or write on discord to join the cloud program for FREE
+2. You will receive the configuration to be written into the JSON files
+3. Enable the service
+4. Enable RB Connectivity using ethernet, USB or WiFi
+
+### Enable Cloud Sync
+```
+sudo systemctl enable rb_cloud_sync.service
+```
+
+### Disable Cloud Sync
+```
+sudo systemctl disable rb_cloud_sync.service
+```
+
+# Engine Monitoring System
+You can find more details here: https://github.com/xiaprojects/rb-ems-go
+## Thermo J,K,L,P
+You can use any thermocouple paired, also with wire extension. These are perfect to have CHT/EGT Temperatures.
+```
+{
+    "url": "http://localhost/setEMS",
+    "sensors": [
+        {
+            "name": "cht1",
+            "dev": "/dev/spidev1.0",
+            "kind": "MAX31856K",
+            "gpio": 5,
+            "spiMode": 1,
+            "r0": 0,
+            "r0Offset": 0
+        },
+        {
+            "name": "egt4",
+            "dev": "/dev/spidev0.0",
+            "kind": "MAX31855",
+            "gpio": 23,
+            "spiMode": 0,
+            "r0": 0.9,
+            "r0Offset": 22.0
+        }
+    ]
+}
+```
+
+
+
+## RPM
+RPM is based on GPIO pulse 0->5V, by default is on GPIO 4
+```
+sudo systemctl enable ems-rpm.service
+```
+
+
+## ADC (OIL Temperature)
+The ADC plugin is used to fetch in parallel from VDO instruments the Voltage, there is a formula to adjust your ranges.
+An oil temperature sensor on a Rotax 912 is a 1‑wire NTC thermistor sender: as oil temperature rises, the sender’s electrical resistance drops, and the gauge/EFIS converts that resistance into a temperature reading.
+
+First time you shall measure Voltage drop on the instrument to validate the range.
+
+This plugin can be used to map anything ADC 0->5V to any sensor, useful for the following:
+- OIL Temperature based on restistor
+- OIL Temperature based on powered sensor
+- OIL Pressure
+- Fuel Pressure
+- Fuel Level
+- Anything else that has 0->5V
+
+Important: if the voltage in unknown DO NOT USE ADC.
+
+1. Identify your probe with a linear aproximation of Voltage/Level, with the following formula: Volt * r0 + r0Offset
+2. Configure the JSON, here is an example:
+```
+{
+  "url": "http://localhost/setEMS",
+  "sensors": [
+    {
+      "name": "oiltemperature",
+      "kind": "ADS1115",
+      "dev": "1",
+      "addr": "0x48",
+      "channel": 0,
+      "gain_mv": 512,
+      "dr_sps": 128,
+      "r0": -340,
+      "value_type": "int",
+      "average_level": 50,
+      "r0Offset": 182
+    }
+  ]
+}
+```
+
+3. Enable the service
+```
+sudo systemctl enable ems-adc.service
+```
