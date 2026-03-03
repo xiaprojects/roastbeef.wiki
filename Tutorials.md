@@ -19,6 +19,27 @@ sudo raspi-config nonint disable_bootro
 sudo reboot
 ```
 
+## RB-01 to RB-03
+The difference between RB-01 and RB-03 is the Display connected or remote. Examples:
+| Scenario | Display | RB |
+| --- | --- | --- |
+| A | DSI Display connected | RB-01 |
+| B | HDMI Display connected | RB-01 |
+| C | No display connected| RB-03 |
+| D | Remote display| RB-03 |
+| E | Remote Tablet| RB-03 |
+| F | Remote RB Display | RB-03 |
+
+Q. How do I disable the local display to have performance improvements, ex.: using Raspberry Pi Zero 2W?
+
+A. Disable the display service
+
+1. Enable root write
+2. Disable display
+```
+sudo systemctl disable wayfire
+```
+
 ## Use all SD card space
 Due to distribution all images are shrink, the best aproach is to enlarge the partition. To do that, you can search on internet and use raspi-config tool.
 ```
@@ -34,6 +55,21 @@ rm -Rf .cache/chromium/
 ```
 3. You can eventually set back the read only fs
 
+
+
+## Chromium or distro upgrade
+This step may be dangerous, but we need to document it for all the users.
+1. Set current date time (reverse date/time):
+```
+sudo date -s 20260303
+sudo date -s 0830
+```
+2. Connect to the internet
+3. Update and upgrade
+```
+sudo apt update -y
+sudo apt upgrade -y
+```
 
 ## Configuration files
 | Topic | Path | Format |
