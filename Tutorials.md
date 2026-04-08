@@ -1,3 +1,13 @@
+### How to read this tutorial
+This tutorial is easy guide to remember the linux command line to be performed, linux skill are required to operate. Give a look at all chapters: any modification to the FS requires that you make it writeable before.
+
+#### SSL Error Time/Date
+Remember that the date time of the RPI shall be aligned otherwise most of the things will not work. Use GPS antenna to automatically set it or issue the following command if you are connetted to internet:
+```
+sudo systemctl start systemd-timesyncd.service
+```
+
+
 # RB-01 Display setup
 Once you have the SD-Card flash with latest RB-01 software you can configure which display are you going to use, this operation is very easy if you do it before plug it into the RPI, otherwise you can do it using ssh on linux terminal.
 ### Examples of supported displays
