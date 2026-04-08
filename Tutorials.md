@@ -24,7 +24,7 @@ To apply the configuration you can use windows or any sdcard txt editor, be care
 | Display | cmdline.txt | config.txt | wayfire.ini |
 | --- | --- | --- | --- |
 | 2.8" Round | video=HDMI-A-1:480x480@60D | [all]<br/>framebuffer_width=480<br/>framebuffer_height=480<br/>hdmi_cvt=480 480 60<br/>hdmi_group=2<br/>hdmi_mode=87 | |
-| 6.25" DSI | |  dtoverlay=vc4-kms-dsi-waveshare-panel,6_25_inch | Yes |
+| 6.25" DSI | |  dtoverlay=vc4-kms-dsi-waveshare-panel,6_25_inch | [output:DSI-2]<br/>position = 0,0<br/>transform = 270 |
 | HDMI Generic ||||
 
 # RB-01 / RB-03 Tutorial
@@ -67,6 +67,10 @@ A. Disable the display service
 2. Disable display
 ```
 sudo systemctl disable wayfire
+```
+3. If you are using a Raspberry that does not support 5Ghz WiFi you shall set the channel
+```
+nmcli connection modify 'AccessPoint' 802-11-wireless.channel 44
 ```
 
 ## Use all SD card space
@@ -310,3 +314,37 @@ Important: if the voltage in unknown DO NOT USE ADC.
 ```
 sudo systemctl enable ems-adc.service
 ```
+
+# Manual update
+### Compile sources
+Important note: due to commercial agreement we cannot push all the sources, it is better to get pre-build images and update packages from OTA or from github.
+
+1. Install go compiler
+```
+wget https://go.dev/dl/go1.26.1.linux-arm64.tar.gz
+tar -zxf go1.26.1.linux-arm64.tar.gz
+sudo ln -s /home/pi/go/bin/go /usr/local/bin/go
+
+```
+2. Clone repository
+```
+git clone https://github.com/xiaprojects/roastbeef.git --recurse-submodules -j8 stratux
+```
+3. Compile it
+```
+cd stratux
+make
+```
+4. Verify to backup your setup before make install
+5. Manual copy the executable
+```
+sudo systemctl stop stratux
+sudo cp stratuxrun /opt/stratux/bin
+sudo systemctl start stratux
+```
+5. Manual copy the interface without overwrite your settings
+```
+cd web
+tar -cz RB-01 |tar -xC /opt/stratux/www/
+```
+6. You shall manually check if there are new updates on your old configuration into /opt/stratux/web/settings
