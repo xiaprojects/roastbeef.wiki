@@ -1,3 +1,22 @@
+# RB-01 Display setup
+Once you have the SD-Card flash with latest RB-01 software you can configure which display are you going to use, this operation is very easy if you do it before plug it into the RPI, otherwise you can do it using ssh on linux terminal.
+### Examples of supported displays
+You can use any display supported by Linux Rpi: DSI, HDMI, VNC, I2C, SPI.
+
+Example of steps that you shall do on each display:
+
+1. if mandatory set the display resolution in /boot/firmware/cmdline.txt
+2. enable the dtparam for the display  in /boot/firmware/config.txt
+3. if necessary set the rotation in /home/pi/.config/wayfire.ini
+
+To apply the configuration you can use windows or any sdcard txt editor, be careful!
+
+| Display | cmdline.txt | config.txt | wayfire.ini |
+| --- | --- | --- | --- |
+| 2.8" Round | video=HDMI-A-1:480x480@60D | [all]<br/>framebuffer_width=480<br/>framebuffer_height=480<br/>hdmi_cvt=480 480 60<br/>hdmi_group=2<br/>hdmi_mode=87 | |
+| 6.25" DSI | |  dtoverlay=vc4-kms-dsi-waveshare-panel,6_25_inch | Yes |
+| HDMI Generic ||||
+
 # RB-01 / RB-03 Tutorial
 
 ## Enable writing of Linux conf
