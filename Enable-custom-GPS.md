@@ -28,3 +28,15 @@ This table is only working on OLD 1.6 EU, it is not valid anymore on the RB new 
 
 ## RB
 The RB distribution supports only the original tested GPS, for changed join discord channel and make the support subscription
+### Auto baud with ublox protocol
+The RB-01 or RB-03 distribution force the symlink every reboot in /etc/rc.local
+Example of /etc/rc.local
+```
+ln -s /dev/ttyAMA0 /dev/ublox8
+ln -s /dev/ttyAMA1 /dev/radio0
+ln -s /dev/ttyAMA2 /dev/serialout_nmea0
+ln -s /dev/ttyAMA3 /dev/serialout_nmea1
+```
+The best aproach shall be to set UDEV USB-Major-Minor to directly mount the device, due to KIT and make it easier to buiders we choose to ship the image with this configuration based on this symlink.
+
+Notes the GPS detector is based on name of the device so if you are aware set it as ublox7-8-9 to maximise the performance
