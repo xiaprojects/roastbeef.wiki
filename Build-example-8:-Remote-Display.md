@@ -12,7 +12,8 @@ This tutorial cover the RB-05/07 to RB-01/03. First of all you need to be user U
 
 Into /etc/rc.local create the symbolic link to enable the ESP32S3 Display to be writeable as NMEA-FLARM sentences from stratux:
 ```
-ln -s ttyACM0 serialout_nmea0
+# Enable USB->RS232 to FLARM or RB-05/RB-07
+ln -s /dev/ttyACM0 /dev/serialout_nmea0
 ```
 
 Inside /boot/firmware/stratux.conf add/check the following settings:
