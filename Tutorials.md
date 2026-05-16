@@ -348,3 +348,44 @@ cd web
 tar -cz RB-01 |tar -xC /opt/stratux/www/
 ```
 6. You shall manually check if there are new updates on your old configuration into /opt/stratux/web/settings
+
+
+
+
+
+# Voice Recognition Assistant
+Here you can find some examples that are valid at the time of this tutorial, you may dig or change something to reflect actual art status or language.
+## Important notes
+1. Voice Assistant will work well if your setup is good, otherwise it will not work
+2. Test it at your home before installing in the aircraft
+3. Check all loop-ground to avoid umbeliveable noises
+4. You shall have a good Headphones and good wiring cables
+5. You shall know what phrases and sentences you can ask to the system
+6. Best is to have dedicated lines for cabin voices
+7. We strongly recommend to keep SDCARD readonly and add /var/log into the USB Storage
+
+## Common
+
+## Francois
+### Install languages
+```
+make vosk-model VOICELANG=small-fr
+make piper-model PIPER_VOICE=fr/fr_FR/mls/medium/fr_FR-mls-medium
+```
+### Enable language
+Edit the /opt/rbvoice/bin/rbvoice.sh file and uncomment the following lines:
+```
+VOSKMODEL=$(dirname $0)/../vosk-models/vosk-model-fr-0.22
+PIPERONNX=$(dirname $0)/../piper-models/fr_FR-mls-medium.onnx
+PIPERCONF=$(dirname $0)/../piper-models/fr_FR-mls-medium.onnx.json
+CASESPATH=/boot/firmware/rb/rbvoice-cases.fr.json
+```
+### Commands
+Using a JSON Editor you can play with this: /boot/firmware/rb/rbvoice-cases.fr.json
+
+## Cockpit Voice Recorder (CVR)
+The "blackbox" or Orange Box can be found in /var/log/playback
+```
+without USB storage --> /opt/stratux/www/playback
+with USB storage --> /var/log/playback
+```
