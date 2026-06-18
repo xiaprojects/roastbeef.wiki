@@ -1,3 +1,33 @@
+# Add your own feature
+Since the [commit](https://github.com/xiaprojects/roastbeef/issues/121) you can easily add your own module or feature.
+### Concept on custom features
+1. User Interface shall be HTML/JS compatible with existing Angular page management
+2. You can leverage existing Browser events
+3. You can add your own events using "bridge" events interface
+4. Everything shall into one single tgz built from root / (in the future it will become a DEB package)
+
+### Feature access
+1. You can access to the feature inside OTA menu
+2. You can customise the navigation.json to add your addons path
+
+### Installation
+1. Once you build the TGZ (in the future it will become a DEB package)
+2. Go on Discord and share it
+3. If it pass the sanity check we will upload it into OTA Cloud
+4. Users can download it using OTA Screen
+
+## Addons Example
+1. [Web Interface Display](https://github.com/xiaprojects/roastbeef/blob/aae7a7785aa0f2f59958d2ad588af1a3e4c756c7/web/RB-01/addons/example.html#L11)
+2. [Business logic for Display](https://github.com/xiaprojects/roastbeef/blob/aae7a7785aa0f2f59958d2ad588af1a3e4c756c7/web/RB-01/addons/js/example.js#L114)
+3. Use internal Events like example.js or inject your sensor from REST API
+
+### Bridge interface
+#### Browser
+`function bridgeUpdatedEventListener(event)`
+#### Linux Service
+`curl -X POST http://localhost/bridge/float -d '{"BridgeExample":10}'`
+
+
 # Optional features
 | Feature | Basic Kit | Standard Kit | Dual Kit  | Notes | Buy Link |
 | --- | --- | --- | ---  | --- | --- |
